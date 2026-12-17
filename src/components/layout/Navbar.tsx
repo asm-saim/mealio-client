@@ -1,0 +1,179 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
+import { ChefHat, Clock, Menu, Phone } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { NAV_LINKS } from "@/constants/navlinks";
+import { cn } from "@/lib/utils";
+
+export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Transparent only on the home page while at the top
+  const solid = !isHome || scrolled;
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+  return (
+    <>
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+          solid ? "bg-cream/90 shadow-sm backdrop-blur-md" : "bg-transparent"
+        )}
+      >
+        {isHome && (
+          <div
+            className={cn(
+              "hidden overflow-hidden border-b text-xs text-white/85 transition-all duration-300 md:block",
+              scrolled ? "max-h-0 border-transparent opacity-0" : "max-h-10 border-white/15 opacity-100"
+            )}
+          >
+            <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-6">
+              <span className="flex items-center gap-2">
+                <Clock className="size-3.5" /> Open daily · 8:00 am – 10:00 pm
+              </span>
+              <a href="tel:+8801000000000" className="flex items-center gap-2 hover:text-white">
+                <Phone className="size-3.5" /> +880 1000 000000
+              </a>
+            </div>
+          </div>
+        )}
+
+        <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2">
+            <span className="bg-saffron text-foreground grid size-10 place-items-center rounded-full">
+              <ChefHat className="size-5" />
+            </span>
+            <span
+              className={cn(
+                "font-heading text-2xl font-semibold transition-colors",
+                solid ? "text-forest" : "text-white"
+              )}
+            >
+              Mealio
+            </span>
+          </Link>
+
+          {/* Desktop links */}
+          <ul className="hidden items-center gap-8 lg:flex">
+            {NAV_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className={cn(
+                    "relative py-2 text-sm font-medium transition-colors",
+                    solid ? "text-foreground hover:text-forest" : "text-white/90 hover:text-white"
+                  )}
+                >
+                  {l.label}
+                  {isActive(l.href) && (
+                    <motion.span
+                      layoutId="nav-underline"
+                      className="bg-saffron absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full"
+                    />
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          {/* Auth area (Part 6 replaces this with a session-aware user menu) */}
+          <div className="hidden items-center gap-2 lg:flex">
+            <Link
+              href="/login"
+              className={cn(
+                buttonVariants({ variant: "ghost" }),
+                !solid && "text-white hover:bg-white/10 hover:text-white"
+              )}
+            >
+              Login
+            </Link>
+            <Link
+              href="/register"
+              className={cn(
+                buttonVariants(),
+                "bg-saffron text-foreground hover:bg-saffron/90"
+              )}
+            >
+              Register
+            </Link>
+          </div>
+
+          {/* Mobile menu */}
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger
+              render={
+                <button
+                  aria-label="Open menu"
+                  className={cn(
+                    "p-2 lg:hidden",
+                    solid ? "text-foreground" : "text-white"
+                  )}
+                />
+              }
+            >
+              <Menu className="size-6" />
+            </SheetTrigger>
+            <SheetContent side="right" className="bg-cream w-80">
+              <SheetTitle className="sr-only">Menu</SheetTitle>
+              <div className="mt-10 flex flex-col gap-1 px-4">
+                {NAV_LINKS.map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "rounded-lg px-3 py-3 text-base font-medium",
+                      isActive(l.href) ? "bg-accent text-forest" : "hover:bg-muted"
+                    )}
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+                <div className="mt-6 flex flex-col gap-2">
+                  <Link
+                    href="/login"
+                    onClick={() => setOpen(false)}
+                    className={buttonVariants({ variant: "outline" })}
+                  >
+                    Login
+                  </Link>
+                  <Link
+                    href="/register"
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      buttonVariants(),
+                      "bg-saffron text-foreground hover:bg-saffron/90"
+                    )}
+                  >
+                    Register
+                  </Link>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </nav>
+      </header>
+
+      {/* Inner pages need space under the fixed navbar; the home hero goes behind it */}
+      {!isHome && <div className="h-20" />}
+    </>
+  );
+}
