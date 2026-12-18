@@ -15,3 +15,10 @@ export const ROLES = ["customer", "manager", "admin"] as const;
 export type BookingStatus = (typeof BOOKING_STATUS)[number];
 export type PaymentStatus = (typeof PAYMENT_STATUS)[number];
 export type Role = (typeof ROLES)[number];
+
+export const ROLE_LABELS: Record<string, string> = {
+  customer: "Customer",
+  manager: "Manager",
+  admin: "Admin",
+};
+

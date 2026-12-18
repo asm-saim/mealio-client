@@ -1,3 +1,4 @@
+
 export const ROUTES = {
   home: "/",
   packages: "/packages",
@@ -7,3 +8,9 @@ export const ROUTES = {
   register: "/register",
   dashboard: "/dashboard",
 } as const;
+
+export const getDashboardPath = (role?: string | null) => {
+  if (role === "admin") return "/dashboard/admin";
+  if (role === "manager") return "/dashboard/manager";
+  return "/dashboard/customer";
+};
