@@ -5,38 +5,56 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+
+import { Button } from "@/components/ui/button";
 import { HERO_SLIDES } from "@/constants/hero";
-import { cn } from "@/lib/utils";
 import { RotatingBadge } from "./RotatingBadge";
 
 const INTERVAL = 6000;
 
 const container: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.15, delayChildren: 0.35 } },
-  exit: { opacity: 0, transition: { duration: 0.3 } },
+  show: {
+    transition: { staggerChildren: 0.15, delayChildren: 0.35 },
+  },
+  exit: {
+    opacity: 0,
+    transition: { duration: 0.3 },
+  },
 };
 
 const item: Variants = {
   hidden: { opacity: 0, y: 36 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
 };
 
 export function HeroSlider() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+
   const reduceMotion = useReducedMotion();
+
   const total = HERO_SLIDES.length;
   const slide = HERO_SLIDES[index];
 
   const next = useCallback(() => setIndex((i) => (i + 1) % total), [total]);
+
   const prev = useCallback(() => setIndex((i) => (i - 1 + total) % total), [total]);
 
-  // Re-arms every time the slide changes, so manual clicks reset the timer
+  // Re-arms every time the slide changes,
+  // so manual clicks reset the timer.
   useEffect(() => {
     if (paused) return;
+
     const t = setTimeout(next, INTERVAL);
+
     return () => clearTimeout(t);
   }, [index, paused, next]);
 
@@ -62,7 +80,10 @@ export function HeroSlider() {
             className="absolute inset-0"
             initial={{ scale: reduceMotion ? 1 : 1.12 }}
             animate={{ scale: 1 }}
-            transition={{ duration: INTERVAL / 1000 + 1.5, ease: "linear" }}
+            transition={{
+              duration: INTERVAL / 1000 + 1.5,
+              ease: "linear",
+            }}
           >
             <Image
               src={slide.image}
@@ -109,25 +130,33 @@ export function HeroSlider() {
               {slide.text}
             </motion.p>
 
+            {/* Hero actions */}
             <motion.div variants={item} className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/packages"
-                className={cn(
-                  buttonVariants({ size: "lg" }),
-                  "bg-saffron text-foreground hover:bg-saffron/90"
-                )}
+              {/* <Button render={<Link href="/packages" />} size="lg" variant="accent">
+                Explore Catering Services
+              </Button>
+
+              <Button render={<Link href="/contact" />} size="lg" variant="outline-light">
+                Become a Catering Partner
+              </Button> */}
+
+              <Button
+                nativeButton={false}
+                render={<Link href="/packages" />}
+                size="lg"
+                variant="accent"
               >
                 Explore Catering Services
-              </Link>
-              <Link
-                href="/contact"
-                className={cn(
-                  buttonVariants({ size: "lg", variant: "outline" }),
-                  "hover:text-foreground border-white/60 bg-transparent text-white hover:bg-white"
-                )}
+              </Button>
+
+              <Button
+                nativeButton={false}
+                render={<Link href="/contact" />}
+                size="lg"
+                variant="outline-light"
               >
                 Become a Catering Partner
-              </Link>
+              </Button>
             </motion.div>
           </motion.div>
         </AnimatePresence>
@@ -146,12 +175,14 @@ export function HeroSlider() {
               {String(index + 1).padStart(2, "0")}
               <span className="text-white/50"> / {String(total).padStart(2, "0")}</span>
             </span>
+
             <div className="flex gap-2">
               {HERO_SLIDES.map((s, i) => (
                 <button
                   key={s.id}
                   onClick={() => setIndex(i)}
                   aria-label={`Go to slide ${i + 1}`}
+                  aria-current={i === index ? "true" : undefined}
                   className="relative h-[3px] w-10 overflow-hidden rounded-full bg-white/30 sm:w-14"
                 >
                   {i === index && (
@@ -160,7 +191,10 @@ export function HeroSlider() {
                       className="bg-saffron absolute inset-0 origin-left"
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: paused ? 0 : 1 }}
-                      transition={{ duration: paused ? 0.2 : INTERVAL / 1000, ease: "linear" }}
+                      transition={{
+                        duration: paused ? 0.2 : INTERVAL / 1000,
+                        ease: "linear",
+                      }}
                     />
                   )}
                 </button>
@@ -172,14 +206,15 @@ export function HeroSlider() {
             <button
               onClick={prev}
               aria-label="Previous slide"
-              className="grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white hover:text-foreground"
+              className="hover:text-foreground grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white"
             >
               <ChevronLeft className="size-5" />
             </button>
+
             <button
               onClick={next}
               aria-label="Next slide"
-              className="grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white hover:text-foreground"
+              className="hover:text-foreground grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white"
             >
               <ChevronRight className="size-5" />
             </button>
