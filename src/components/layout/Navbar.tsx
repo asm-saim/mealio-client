@@ -4,17 +4,25 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { ChefHat, Clock, Menu, Phone } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { Clock, Menu, Phone } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { NAV_LINKS } from "@/constants/navlinks";
+import { getDashboardPath } from "@/constants/routes";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
+import { useLogout } from "@/hooks/useLogout";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/shared/Logo";
+import { UserAvatar } from "./UserAvatar";
+import { UserMenu } from "./UserMenu";
 
 export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { user, role, isPending } = useCurrentUser();
+  const logout = useLogout();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -41,7 +49,9 @@ export function Navbar() {
           <div
             className={cn(
               "hidden overflow-hidden border-b text-xs text-white/85 transition-all duration-300 md:block",
-              scrolled ? "max-h-0 border-transparent opacity-0" : "max-h-10 border-white/15 opacity-100"
+              scrolled
+                ? "max-h-0 border-transparent opacity-0"
+                : "max-h-10 border-white/15 opacity-100"
             )}
           >
             <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-6">
@@ -56,20 +66,7 @@ export function Navbar() {
         )}
 
         <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
-            <span className="bg-saffron text-foreground grid size-10 place-items-center rounded-full">
-              <ChefHat className="size-5" />
-            </span>
-            <span
-              className={cn(
-                "font-heading text-2xl font-semibold transition-colors",
-                solid ? "text-forest" : "text-white"
-              )}
-            >
-              Mealio
-            </span>
-          </Link>
+          <Logo tone={solid ? "dark" : "light"} />
 
           {/* Desktop links */}
           <ul className="hidden items-center gap-8 lg:flex">
@@ -94,26 +91,9 @@ export function Navbar() {
             ))}
           </ul>
 
-          {/* Auth area (Part 6 replaces this with a session-aware user menu) */}
+          {/* Desktop auth area */}
           <div className="hidden items-center gap-2 lg:flex">
-            <Link
-              href="/login"
-              className={cn(
-                buttonVariants({ variant: "ghost" }),
-                !solid && "text-white hover:bg-white/10 hover:text-white"
-              )}
-            >
-              Login
-            </Link>
-            <Link
-              href="/register"
-              className={cn(
-                buttonVariants(),
-                "bg-saffron text-foreground hover:bg-saffron/90"
-              )}
-            >
-              Register
-            </Link>
+            <UserMenu solid={solid} />
           </div>
 
           {/* Mobile menu */}
@@ -122,10 +102,7 @@ export function Navbar() {
               render={
                 <button
                   aria-label="Open menu"
-                  className={cn(
-                    "p-2 lg:hidden",
-                    solid ? "text-foreground" : "text-white"
-                  )}
+                  className={cn("p-2 lg:hidden", solid ? "text-foreground" : "text-white")}
                 />
               }
             >
@@ -147,25 +124,60 @@ export function Navbar() {
                     {l.label}
                   </Link>
                 ))}
-                <div className="mt-6 flex flex-col gap-2">
-                  <Link
-                    href="/login"
-                    onClick={() => setOpen(false)}
-                    className={buttonVariants({ variant: "outline" })}
-                  >
-                    Login
-                  </Link>
-                  <Link
-                    href="/register"
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      buttonVariants(),
-                      "bg-saffron text-foreground hover:bg-saffron/90"
+
+                {!isPending && (
+                  <div className="mt-6 flex flex-col gap-2 border-t pt-6">
+                    {user ? (
+                      <>
+                        <div className="flex items-center gap-3 px-3 pb-2">
+                          <UserAvatar name={user.name} image={user.image} />
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold">{user.name}</p>
+                            <p className="text-muted-foreground truncate text-xs">{user.email}</p>
+                          </div>
+                        </div>
+                        <Button
+                          nativeButton={false}
+                          render={
+                            <Link
+                              href={getDashboardPath(role)}
+                              onClick={() => setOpen(false)}
+                            />
+                          }
+                        >
+                          Dashboard
+                        </Button>
+                        <Button
+                          variant="outline"
+                          className="text-destructive"
+                          onClick={async () => {
+                            setOpen(false);
+                            await logout();
+                          }}
+                        >
+                          Logout
+                        </Button>
+                      </>
+                    ) : (
+                      <>
+                        <Button
+                          nativeButton={false}
+                          variant="outline"
+                          render={<Link href="/login" onClick={() => setOpen(false)} />}
+                        >
+                          Login
+                        </Button>
+                        <Button
+                          nativeButton={false}
+                          variant="accent"
+                          render={<Link href="/register" onClick={() => setOpen(false)} />}
+                        >
+                          Register
+                        </Button>
+                      </>
                     )}
-                  >
-                    Register
-                  </Link>
-                </div>
+                  </div>
+                )}
               </div>
             </SheetContent>
           </Sheet>
