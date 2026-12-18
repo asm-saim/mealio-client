@@ -1,3 +1,4 @@
+import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -5,7 +6,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
     <>
       <Navbar />
       <main>{children}</main>
-      {/* Footer is added later in Part 5 */}
+      <Footer />
     </>
   );
 }
