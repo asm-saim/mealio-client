@@ -58,7 +58,10 @@ export function Navbar() {
               <span className="flex items-center gap-2">
                 <Clock className="size-3.5" /> Open daily · 8:00 am – 10:00 pm
               </span>
-              <a href="tel:+8801000000000" className="flex items-center gap-2 hover:text-white">
+              <a
+                href="tel:+8801000000000"
+                className="flex items-center gap-2 hover:text-white"
+              >
                 <Phone className="size-3.5" /> +880 1000 000000
               </a>
             </div>
@@ -76,7 +79,9 @@ export function Navbar() {
                   href={l.href}
                   className={cn(
                     "relative py-2 text-sm font-medium transition-colors",
-                    solid ? "text-foreground hover:text-navy" : "text-white/90 hover:text-white"
+                    solid
+                      ? "text-foreground hover:text-navy"
+                      : "text-white/90 hover:text-white"
                   )}
                 >
                   {l.label}
@@ -99,17 +104,18 @@ export function Navbar() {
           {/* Mobile menu */}
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
-              render={
-                <button
-                  aria-label="Open menu"
-                  className={cn("p-2 lg:hidden", solid ? "text-foreground" : "text-white")}
-                />
-              }
+              aria-label="Open menu"
+              className={cn(
+                "p-2 lg:hidden",
+                solid ? "text-foreground" : "text-white"
+              )}
             >
               <Menu className="size-6" />
             </SheetTrigger>
+
             <SheetContent side="right" className="bg-cream w-80">
               <SheetTitle className="sr-only">Menu</SheetTitle>
+
               <div className="mt-10 flex flex-col gap-1 px-4">
                 {NAV_LINKS.map((l) => (
                   <Link
@@ -118,7 +124,9 @@ export function Navbar() {
                     onClick={() => setOpen(false)}
                     className={cn(
                       "rounded-lg px-3 py-3 text-base font-medium",
-                      isActive(l.href) ? "bg-accent text-navy" : "hover:bg-muted"
+                      isActive(l.href)
+                        ? "bg-accent text-navy"
+                        : "hover:bg-muted"
                     )}
                   >
                     {l.label}
@@ -130,23 +138,28 @@ export function Navbar() {
                     {user ? (
                       <>
                         <div className="flex items-center gap-3 px-3 pb-2">
-                          <UserAvatar name={user.name} image={user.image} />
+                          <UserAvatar
+                            name={user.name}
+                            image={user.image}
+                          />
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold">{user.name}</p>
-                            <p className="text-muted-foreground truncate text-xs">{user.email}</p>
+                            <p className="truncate text-sm font-semibold">
+                              {user.name}
+                            </p>
+                            <p className="text-muted-foreground truncate text-xs">
+                              {user.email}
+                            </p>
                           </div>
                         </div>
+
                         <Button
+                          render={<Link href={getDashboardPath(role)} />}
                           nativeButton={false}
-                          render={
-                            <Link
-                              href={getDashboardPath(role)}
-                              onClick={() => setOpen(false)}
-                            />
-                          }
+                          onClick={() => setOpen(false)}
                         >
                           Dashboard
                         </Button>
+
                         <Button
                           variant="outline"
                           className="text-destructive"
@@ -161,16 +174,19 @@ export function Navbar() {
                     ) : (
                       <>
                         <Button
+                          render={<Link href="/login" />}
                           nativeButton={false}
                           variant="outline"
-                          render={<Link href="/login" onClick={() => setOpen(false)} />}
+                          onClick={() => setOpen(false)}
                         >
                           Login
                         </Button>
+
                         <Button
+                          render={<Link href="/register" />}
                           nativeButton={false}
                           variant="accent"
-                          render={<Link href="/register" onClick={() => setOpen(false)} />}
+                          onClick={() => setOpen(false)}
                         >
                           Register
                         </Button>

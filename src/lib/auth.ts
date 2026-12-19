@@ -43,19 +43,35 @@ export const auth = betterAuth({
     },
   },
 
-  // Server-side password strength (the form checks the same rules in Part 6)
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
       if (ctx.path !== "/sign-up/email") return;
-      const password = String(ctx.body?.password ?? "");
-      if (!/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/\d/.test(password)) {
-        throw new APIError("BAD_REQUEST", {
-          message: "Password must include an uppercase letter, a lowercase letter and a number",
-        });
+
+      const { name, password, phone, image } = (ctx.body ?? {}) as Record<string, unknown>;
+      const fail = (message: string): never => {
+        throw new APIError("BAD_REQUEST", { message });
+      };
+
+      const cleanName = String(name ?? "").trim();
+      if (cleanName.length < 2 || cleanName.length > 60) {
+        fail("Name must be between 2 and 60 characters");
+      }
+
+      const pw = String(password ?? "");
+      if (!/[A-Z]/.test(pw) || !/[a-z]/.test(pw) || !/\d/.test(pw)) {
+        fail("Password must include an uppercase letter, a lowercase letter and a number");
+      }
+
+      if (phone && !/^(\+?88)?01[3-9]\d{8}$/.test(String(phone))) {
+        fail("Enter a valid Bangladeshi mobile number");
+      }
+
+      if (image && !/^https:\/\//.test(String(image))) {
+        fail("Profile image must be a valid https URL");
       }
     }),
   },
-
+  
   databaseHooks: {
     user: {
       create: {

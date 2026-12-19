@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -31,13 +32,13 @@ export function UserMenu({ solid }: { solid: boolean }) {
     return (
       <div className="flex items-center gap-2">
         <Button
+          render={<Link href="/login" />}
           nativeButton={false}
           variant={solid ? "ghost" : "ghost-light"}
-          render={<Link href="/login" />}
         >
           Login
         </Button>
-        <Button nativeButton={false} variant="accent" render={<Link href="/register" />}>
+        <Button render={<Link href="/register" />} nativeButton={false} variant="accent">
           Register
         </Button>
       </div>
@@ -49,24 +50,22 @@ export function UserMenu({ solid }: { solid: boolean }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={
-          <button
-            aria-label="Open user menu"
-            className="ring-coral focus-visible:ring-offset-background rounded-full ring-2 outline-none focus-visible:ring-offset-2"
-          />
-        }
+        aria-label="Open user menu"
+        className="ring-coral focus-visible:ring-offset-background rounded-full ring-2 outline-none focus-visible:ring-offset-2"
       >
         <UserAvatar name={user.name} image={user.image} />
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end" className="w-64">
-        <DropdownMenuLabel className="font-normal">
-          <p className="truncate text-sm font-semibold">{user.name}</p>
-          <p className="text-muted-foreground truncate text-xs">{user.email}</p>
-          <span className="bg-accent text-accent-foreground mt-2 inline-block rounded-full px-2 py-0.5 text-xs font-medium">
-            {ROLE_LABELS[role] ?? "Customer"}
-          </span>
-        </DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="font-normal">
+            <p className="truncate text-sm font-semibold">{user.name}</p>
+            <p className="text-muted-foreground truncate text-xs">{user.email}</p>
+            <span className="bg-accent text-accent-foreground mt-2 inline-block rounded-full px-2 py-0.5 text-xs font-medium">
+              {ROLE_LABELS[role] ?? "Customer"}
+            </span>
+          </DropdownMenuLabel>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem render={<Link href={dashboard} />}>
           <LayoutDashboard className="size-4" /> Dashboard
@@ -76,7 +75,7 @@ export function UserMenu({ solid }: { solid: boolean }) {
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
-          onSelect={() => logout()}
+          onClick={() => logout()}
           className="text-destructive focus:text-destructive cursor-pointer"
         >
           <LogOut className="size-4" /> Logout
