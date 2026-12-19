@@ -98,7 +98,7 @@ export function HeroSlider() {
       </AnimatePresence>
 
       {/* Scrim keeps the navbar and text readable */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-black/75" />
+      <div className="from-navy-dark/80 via-navy-dark/40 to-navy-dark/80 absolute inset-0 bg-gradient-to-b" />
 
       {/* Slide text */}
       <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-6 pt-28 pb-24">
