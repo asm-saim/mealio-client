@@ -22,8 +22,8 @@ export function PageLoader({
     >
       <div className="flex flex-col items-center gap-4">
         <span className="relative grid size-16 place-items-center">
-          <span className="border-forest/15 border-t-saffron absolute inset-0 animate-spin rounded-full border-4" />
-          <ChefHat className="text-forest size-6" />
+          <span className="border-navy/15 border-t-coral absolute inset-0 animate-spin rounded-full border-4" />
+          <ChefHat className="text-navy size-6" />
         </span>
         <p className="text-muted-foreground text-sm">{label}</p>
       </div>

@@ -76,14 +76,14 @@ export function Navbar() {
                   href={l.href}
                   className={cn(
                     "relative py-2 text-sm font-medium transition-colors",
-                    solid ? "text-foreground hover:text-forest" : "text-white/90 hover:text-white"
+                    solid ? "text-foreground hover:text-navy" : "text-white/90 hover:text-white"
                   )}
                 >
                   {l.label}
                   {isActive(l.href) && (
                     <motion.span
                       layoutId="nav-underline"
-                      className="bg-saffron absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full"
+                      className="bg-coral absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full"
                     />
                   )}
                 </Link>
@@ -118,7 +118,7 @@ export function Navbar() {
                     onClick={() => setOpen(false)}
                     className={cn(
                       "rounded-lg px-3 py-3 text-base font-medium",
-                      isActive(l.href) ? "bg-accent text-forest" : "hover:bg-muted"
+                      isActive(l.href) ? "bg-accent text-navy" : "hover:bg-muted"
                     )}
                   >
                     {l.label}

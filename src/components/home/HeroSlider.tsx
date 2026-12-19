@@ -113,9 +113,9 @@ export function HeroSlider() {
           >
             <motion.span
               variants={item}
-              className="text-saffron inline-flex items-center gap-3 text-sm font-medium tracking-[0.25em] uppercase"
+              className="text-coral inline-flex items-center gap-3 text-sm font-medium tracking-[0.25em] uppercase"
             >
-              <span className="bg-saffron h-px w-10" />
+              <span className="bg-coral h-px w-10" />
               {slide.eyebrow}
             </motion.span>
 
@@ -188,7 +188,7 @@ export function HeroSlider() {
                   {i === index && (
                     <motion.span
                       key={`${index}-${paused}`}
-                      className="bg-saffron absolute inset-0 origin-left"
+                      className="bg-coral absolute inset-0 origin-left"
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: paused ? 0 : 1 }}
                       transition={{

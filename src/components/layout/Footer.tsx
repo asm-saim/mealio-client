@@ -32,7 +32,7 @@ const SOCIALS = [
   { label: "LinkedIn", href: "https://linkedin.com", Icon: LinkedInIcon },
 ];
 
-const linkClass = "text-white/75 transition-colors hover:text-saffron";
+const linkClass = "text-white/75 transition-colors hover:text-coral";
 
 async function getCurrentYear() {
   "use cache";
@@ -42,7 +42,7 @@ async function getCurrentYear() {
 
 export async function Footer() {
   return (
-    <footer className="bg-forest-dark text-white/80">
+    <footer className="bg-navy-dark text-white/80">
       <div className="mx-auto max-w-7xl px-6 pt-16 pb-8">
         {/* Newsletter */}
         <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/10 bg-white/5 p-8 lg:flex-row lg:items-center">
@@ -71,7 +71,7 @@ export async function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="hover:bg-saffron hover:border-saffron hover:text-foreground grid size-10 place-items-center rounded-full border border-white/25 text-white transition-colors"
+                  className="hover:bg-coral hover:border-coral hover:text-foreground grid size-10 place-items-center rounded-full border border-white/25 text-white transition-colors"
                 >
                   <Icon className="size-4" />
                 </a>
@@ -109,23 +109,23 @@ export async function Footer() {
             <h3 className="mb-4 text-lg font-semibold text-white">Contact</h3>
             <ul className="space-y-3 text-sm">
               <li className="flex gap-3">
-                <MapPin className="text-saffron mt-0.5 size-4 shrink-0" />
+                <MapPin className="text-coral mt-0.5 size-4 shrink-0" />
                 Dhaka, Bangladesh
               </li>
               <li className="flex gap-3">
-                <Phone className="text-saffron mt-0.5 size-4 shrink-0" />
+                <Phone className="text-coral mt-0.5 size-4 shrink-0" />
                 <a href="tel:+8801000000000" className={linkClass}>
                   +880 1000 000000
                 </a>
               </li>
               <li className="flex gap-3">
-                <Mail className="text-saffron mt-0.5 size-4 shrink-0" />
+                <Mail className="text-coral mt-0.5 size-4 shrink-0" />
                 <a href="mailto:hello@mealio.com" className={linkClass}>
                   hello@mealio.com
                 </a>
               </li>
               <li className="flex gap-3">
-                <Clock className="text-saffron mt-0.5 size-4 shrink-0" />
+                <Clock className="text-coral mt-0.5 size-4 shrink-0" />
                 Open daily, 8:00 am – 10:00 pm
               </li>
             </ul>

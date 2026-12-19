@@ -47,10 +47,10 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  --color-saffron: #e8a53a;
+  --color-coral: #e8a53a;
   --color-terracotta: #c8502d;
-  --color-forest: #1f5d46;
-  --color-forest-dark: #164634;
+  --color-navy: #1f5d46;
+  --color-navy-dark: #164634;
   --color-cream: #fbf6ec;
 
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;

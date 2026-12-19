@@ -52,7 +52,7 @@ export function UserMenu({ solid }: { solid: boolean }) {
         render={
           <button
             aria-label="Open user menu"
-            className="ring-saffron focus-visible:ring-offset-background rounded-full ring-2 outline-none focus-visible:ring-offset-2"
+            className="ring-coral focus-visible:ring-offset-background rounded-full ring-2 outline-none focus-visible:ring-offset-2"
           />
         }
       >

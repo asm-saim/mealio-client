@@ -9,7 +9,7 @@ export function RotatingBadge({ href, text }: { href: string; text: string }) {
     <Link
       href={href}
       aria-label="Explore catering services"
-      className="group bg-saffron text-foreground relative grid size-32 place-items-center rounded-full shadow-xl transition-transform hover:scale-105"
+      className="group bg-coral text-foreground relative grid size-32 place-items-center rounded-full shadow-xl transition-transform hover:scale-105"
     >
       <motion.svg
         viewBox="0 0 100 100"

@@ -21,7 +21,7 @@ export function EmptyState({
         className
       )}
     >
-      <span className="bg-accent text-forest mb-4 grid size-14 place-items-center rounded-full">
+      <span className="bg-accent text-navy mb-4 grid size-14 place-items-center rounded-full">
         <Icon className="size-6" />
       </span>
       <h3 className="text-xl font-semibold">{title}</h3>

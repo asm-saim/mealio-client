@@ -11,13 +11,13 @@ export function Logo({
 }) {
   return (
     <Link href="/" aria-label="Mealio home" className={cn("flex items-center gap-2", className)}>
-      <span className="bg-saffron text-foreground grid size-10 place-items-center rounded-full">
+      <span className="bg-coral text-foreground grid size-10 place-items-center rounded-full">
         <ChefHat className="size-5" />
       </span>
       <span
         className={cn(
           "font-heading text-2xl font-semibold transition-colors",
-          tone === "light" ? "text-white" : "text-forest"
+          tone === "light" ? "text-white" : "text-navy"
         )}
       >
         Mealio
