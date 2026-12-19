@@ -1,4 +1,5 @@
-import { ChefHat, Loader2 } from "lucide-react";
+import Image from "next/image";
+import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Small inline spinner for buttons and forms */
@@ -18,13 +19,23 @@ export function PageLoader({
     <div
       role="status"
       aria-live="polite"
-      className={cn("grid place-items-center", fullscreen ? "min-h-svh" : "min-h-[60vh]")}
+      className={cn(
+        "grid place-items-center",
+        fullscreen ? "min-h-svh" : "min-h-[60vh]"
+      )}
     >
       <div className="flex flex-col items-center gap-4">
-        <span className="relative grid size-16 place-items-center">
+        <span className="relative grid size-20 place-items-center">
           <span className="border-navy/15 border-t-coral absolute inset-0 animate-spin rounded-full border-4" />
-          <ChefHat className="text-navy size-6" />
+          <Image
+            src="/logo.png"
+            alt=""
+            width={48}
+            height={48}
+            className="size-12"
+          />
         </span>
+
         <p className="text-muted-foreground text-sm">{label}</p>
       </div>
     </div>
