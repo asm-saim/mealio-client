@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { Logo } from "@/components/shared/Logo";
 import { UserAvatar } from "./UserAvatar";
 import { UserMenu } from "./UserMenu";
+import { NotificationBell } from "./NotificationBell";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -26,8 +27,10 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -58,6 +61,7 @@ export function Navbar() {
               <span className="flex items-center gap-2">
                 <Clock className="size-3.5" /> Open daily · 8:00 am – 10:00 pm
               </span>
+
               <a
                 href="tel:+8801000000000"
                 className="flex items-center gap-2 hover:text-white"
@@ -85,6 +89,7 @@ export function Navbar() {
                   )}
                 >
                   {l.label}
+
                   {isActive(l.href) && (
                     <motion.span
                       layoutId="nav-underline"
@@ -96,107 +101,105 @@ export function Navbar() {
             ))}
           </ul>
 
-          {/* Desktop auth area */}
-          <div className="hidden items-center gap-2 lg:flex">
-            <UserMenu solid={solid} />
-          </div>
+          {/* Right-side actions */}
+          <div className="flex items-center gap-2">
+            {user && <NotificationBell solid={solid} />}
 
-          {/* Mobile menu */}
-          <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger
-              aria-label="Open menu"
-              className={cn(
-                "p-2 lg:hidden",
-                solid ? "text-foreground" : "text-white"
-              )}
-            >
-              <Menu className="size-6" />
-            </SheetTrigger>
+            {/* Desktop auth area */}
+            <div className="hidden items-center gap-2 lg:flex">
+              <UserMenu solid={solid} />
+            </div>
 
-            <SheetContent side="right" className="bg-cream w-80">
-              <SheetTitle className="sr-only">Menu</SheetTitle>
+            {/* Mobile menu */}
+            <Sheet open={open} onOpenChange={setOpen}>
+              <SheetTrigger
+                aria-label="Open menu"
+                className={cn("p-2 lg:hidden", solid ? "text-foreground" : "text-white")}
+              >
+                <Menu className="size-6" />
+              </SheetTrigger>
 
-              <div className="mt-10 flex flex-col gap-1 px-4">
-                {NAV_LINKS.map((l) => (
-                  <Link
-                    key={l.href}
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "rounded-lg px-3 py-3 text-base font-medium",
-                      isActive(l.href)
-                        ? "bg-accent text-navy"
-                        : "hover:bg-muted"
-                    )}
-                  >
-                    {l.label}
-                  </Link>
-                ))}
+              <SheetContent side="right" className="bg-cream w-80">
+                <SheetTitle className="sr-only">Menu</SheetTitle>
 
-                {!isPending && (
-                  <div className="mt-6 flex flex-col gap-2 border-t pt-6">
-                    {user ? (
-                      <>
-                        <div className="flex items-center gap-3 px-3 pb-2">
-                          <UserAvatar
-                            name={user.name}
-                            image={user.image}
-                          />
-                          <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold">
-                              {user.name}
-                            </p>
-                            <p className="text-muted-foreground truncate text-xs">
-                              {user.email}
-                            </p>
+                <div className="mt-10 flex flex-col gap-1 px-4">
+                  {NAV_LINKS.map((l) => (
+                    <Link
+                      key={l.href}
+                      href={l.href}
+                      onClick={() => setOpen(false)}
+                      className={cn(
+                        "rounded-lg px-3 py-3 text-base font-medium",
+                        isActive(l.href) ? "bg-accent text-navy" : "hover:bg-muted"
+                      )}
+                    >
+                      {l.label}
+                    </Link>
+                  ))}
+
+                  {!isPending && (
+                    <div className="mt-6 flex flex-col gap-2 border-t pt-6">
+                      {user ? (
+                        <>
+                          <div className="flex items-center gap-3 px-3 pb-2">
+                            <UserAvatar name={user.name} image={user.image} />
+
+                            <div className="min-w-0">
+                              <p className="truncate text-sm font-semibold">
+                                {user.name}
+                              </p>
+                              <p className="text-muted-foreground truncate text-xs">
+                                {user.email}
+                              </p>
+                            </div>
                           </div>
-                        </div>
 
-                        <Button
-                          render={<Link href={getDashboardPath(role)} />}
-                          nativeButton={false}
-                          onClick={() => setOpen(false)}
-                        >
-                          Dashboard
-                        </Button>
+                          <Button
+                            render={<Link href={getDashboardPath(role)} />}
+                            nativeButton={false}
+                            onClick={() => setOpen(false)}
+                          >
+                            Dashboard
+                          </Button>
 
-                        <Button
-                          variant="outline"
-                          className="text-destructive"
-                          onClick={async () => {
-                            setOpen(false);
-                            await logout();
-                          }}
-                        >
-                          Logout
-                        </Button>
-                      </>
-                    ) : (
-                      <>
-                        <Button
-                          render={<Link href="/login" />}
-                          nativeButton={false}
-                          variant="outline"
-                          onClick={() => setOpen(false)}
-                        >
-                          Login
-                        </Button>
+                          <Button
+                            variant="outline"
+                            className="text-destructive"
+                            onClick={async () => {
+                              setOpen(false);
+                              await logout();
+                            }}
+                          >
+                            Logout
+                          </Button>
+                        </>
+                      ) : (
+                        <>
+                          <Button
+                            render={<Link href="/login" />}
+                            nativeButton={false}
+                            variant="outline"
+                            onClick={() => setOpen(false)}
+                          >
+                            Login
+                          </Button>
 
-                        <Button
-                          render={<Link href="/register" />}
-                          nativeButton={false}
-                          variant="accent"
-                          onClick={() => setOpen(false)}
-                        >
-                          Register
-                        </Button>
-                      </>
-                    )}
-                  </div>
-                )}
-              </div>
-            </SheetContent>
-          </Sheet>
+                          <Button
+                            render={<Link href="/register" />}
+                            nativeButton={false}
+                            variant="accent"
+                            onClick={() => setOpen(false)}
+                          >
+                            Register
+                          </Button>
+                        </>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </nav>
       </header>
 
