@@ -14,7 +14,7 @@ const QUICK_LINKS = [
   { label: "Home", href: "/" },
   { label: "Catering Services", href: "/packages" },
   { label: "How Mealio Works", href: "/#how-it-works" },
-  { label: "Become a Partner", href: "/contact" },
+  { label: "Become a Partner", href: "/contact?subject=partner" },
 ];
 
 const IMPORTANT_PAGES = [
@@ -47,7 +47,9 @@ export async function Footer() {
         {/* Newsletter */}
         <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/10 bg-white/5 p-8 lg:flex-row lg:items-center">
           <div>
-            <h3 className="text-2xl font-semibold text-white">Get catering ideas in your inbox</h3>
+            <h3 className="text-2xl font-semibold text-white">
+              Get catering ideas in your inbox
+            </h3>
             <p className="mt-1 text-sm text-white/70">
               Menu inspiration, seasonal packages and event tips. No spam.
             </p>
