@@ -8,13 +8,19 @@ import { ApiRequestError, getPackages, type PackagesQuery } from "@/services/pub
 import { PackageCard } from "./PackageCard";
 import { Pagination } from "./Pagination";
 
-const clearButton = (
-  <Button render={<Link href="/packages" />} nativeButton={false} variant="outline">
-    Clear filters
-  </Button>
-);
+export async function PackageResults({
+  query,
+  basePath = "/packages",
+}: {
+  query: PackagesQuery;
+  basePath?: string;
+}) {
+  const clearButton = (
+    <Button render={<Link href={basePath} />} nativeButton={false} variant="outline">
+      Clear filters
+    </Button>
+  );
 
-export async function PackageResults({ query }: { query: PackagesQuery }) {
   let result;
   try {
     result = await getPackages(query);
@@ -65,7 +71,7 @@ export async function PackageResults({ query }: { query: PackagesQuery }) {
         ))}
       </div>
 
-      <Pagination page={meta.page} totalPages={meta.totalPages} basePath="/packages" query={query} />
+      <Pagination page={meta.page} totalPages={meta.totalPages} basePath={basePath} query={query} />
     </>
   );
 }
