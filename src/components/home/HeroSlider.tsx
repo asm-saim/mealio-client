@@ -150,8 +150,8 @@ export function HeroSlider() {
               </Button>
 
               <Button
+                render={<Link href="/contact?subject=partner" />}
                 nativeButton={false}
-                render={<Link href="/contact" />}
                 size="lg"
                 variant="outline-light"
               >
