@@ -1,16 +1,15 @@
 import { ManagerRequests } from "@/components/booking/ManagerRequests";
+import { DashboardPageHeader } from "@/components/dashboard/DashboardPageHeader";
 
 export const metadata = { title: "Booking Requests" };
 
 export default function ManagerBookingsPage() {
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-semibold">Booking Requests</h1>
-        <p className="text-muted-foreground mt-1">
-          Review requests from customers and accept or reject them based on your availability.
-        </p>
-      </div>
+      <DashboardPageHeader
+        title="Booking Requests"
+        description="Review requests from customers and accept or reject them based on your availability."
+      />
       <ManagerRequests />
     </div>
   );
