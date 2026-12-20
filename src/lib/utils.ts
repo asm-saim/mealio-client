@@ -1,3 +1,4 @@
+
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -19,9 +20,21 @@ export function getInitials(name?: string | null) {
 }
 
 /** Only allow internal redirect paths. Blocks open redirects like //evil.com */
-export function getSafeRedirect(value: string | null | undefined, fallback = "/dashboard") {
-  if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) {
+export function getSafeRedirect(
+  value: string | null | undefined,
+  fallback = "/dashboard"
+) {
+  if (
+    !value ||
+    !value.startsWith("/") ||
+    value.startsWith("//") ||
+    value.includes("\\")
+  ) {
     return fallback;
   }
+
   return value;
 }
+
+export const formatPrice = (amount: number) =>
+  `${amount.toLocaleString("en-US")} BDT`;
