@@ -1,4 +1,6 @@
+
 import type { FoodCategory } from "@/constants/food";
+import type { BookingStatus, PaymentStatus } from "@/constants/statuses";
 
 export interface PageMeta {
   total: number;
@@ -81,4 +83,69 @@ export interface PublicStats {
   packages: number;
   dishes: number;
   categories: number;
+}
+
+// Booking and notification types
+
+export interface StatusHistoryEntry {
+  status: BookingStatus;
+  at: string;
+}
+
+export interface BookingListItem {
+  _id: string;
+  packageId: string;
+  packageName: string;
+  packageImage: string;
+  customerName: string;
+  contactPhone: string;
+  eventType: string;
+  eventDate: string;
+  location: string;
+  guestCount: number;
+  totalAmount: number;
+  status: BookingStatus;
+  paymentStatus: PaymentStatus;
+  createdAt: string;
+}
+
+export interface BookingDetail {
+  _id: string;
+  packageId: string;
+  packageSnapshot: {
+    name: string;
+    image: string;
+    category: string;
+    pricePerPerson: number;
+    minGuests: number;
+    menuItems: MenuItem[];
+  };
+  customerName: string;
+  customerEmail: string;
+  contactPhone: string;
+  eventType: string;
+  eventDate: string;
+  location: string;
+  guestCount: number;
+  specialRequirements?: string;
+  rejectionReason?: string;
+  totalAmount: number;
+  status: BookingStatus;
+  paymentStatus: PaymentStatus;
+  statusHistory: StatusHistoryEntry[];
+  createdAt: string;
+  manager: {
+    businessName: string;
+    phone: string | null;
+    address: string | null;
+  } | null;
+}
+
+export interface AppNotification {
+  _id: string;
+  title: string;
+  message: string;
+  link?: string;
+  isRead: boolean;
+  createdAt: string;
 }
