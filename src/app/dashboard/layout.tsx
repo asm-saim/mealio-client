@@ -1,41 +1,38 @@
-import Link from "next/link";
-import { NotificationBell } from "@/components/layout/NotificationBell"
-import { UserMenu } from "@/components/layout/UserMenu";
-import { Logo } from "@/components/shared/Logo";
+import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
+import { type DashboardUser, SidebarContent } from "@/components/dashboard/DashboardSidebar";
+import { DeactivatedNotice } from "@/components/dashboard/DeactivatedNotice";
+import { ROLES, type Role } from "@/constants/statuses";
 import { requireUser } from "@/lib/session";
-
-const LINKS: Record<string, { label: string; href: string }[]> = {
-  customer: [
-    { label: "Browse packages", href: "/packages" },
-    { label: "My bookings", href: "/dashboard/customer/bookings" },
-  ],
-  manager: [{ label: "Booking requests", href: "/dashboard/manager/bookings" }],
-  admin: [],
-};
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await requireUser("/dashboard");
-  const role = (session.user as { role?: string }).role ?? "customer";
+  const sessionUser = session.user as {
+    name: string;
+    email: string;
+    image?: string | null;
+    role?: string;
+    isActive?: boolean;
+  };
+
+  if (sessionUser.isActive === false) return <DeactivatedNotice />;
+
+  const role: Role = ROLES.includes(sessionUser.role as Role) ? (sessionUser.role as Role) : "customer";
+  const user: DashboardUser = {
+    name: sessionUser.name,
+    email: sessionUser.email,
+    image: sessionUser.image ?? null,
+  };
 
   return (
     <div className="bg-background min-h-svh">
-      <header className="bg-card border-b">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-6">
-          <Logo />
-          <nav className="hidden items-center gap-6 text-sm font-medium sm:flex">
-            {(LINKS[role] ?? []).map((link) => (
-              <Link key={link.href} href={link.href} className="hover:text-navy">
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="flex items-center gap-2">
-            <NotificationBell solid />
-            <UserMenu solid />
-          </div>
-        </div>
-      </header>
-      <main className="mx-auto max-w-7xl px-6 py-8">{children}</main>
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 lg:block">
+        <SidebarContent role={role} user={user} />
+      </aside>
+
+      <div className="lg:pl-64">
+        <DashboardHeader role={role} user={user} />
+        <main className="p-4 sm:p-6 lg:p-8">{children}</main>
+      </div>
     </div>
   );
 }
