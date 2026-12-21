@@ -1,6 +1,11 @@
 
 import type { FoodCategory } from "@/constants/food";
-import type { BookingStatus, PaymentStatus, Role } from "@/constants/statuses";
+import type {
+  BookingStatus,
+  PaymentStatus,
+  Role,
+  TransactionStatus,
+} from "@/constants/statuses";
 
 export interface PageMeta {
   total: number;
@@ -140,6 +145,17 @@ export interface BookingDetail {
     phone: string | null;
     address: string | null;
   } | null;
+  payment: BookingPayment | null;
+}
+
+export interface BookingPayment {
+  transactionId: string;
+  status: TransactionStatus;
+  method: string;
+  methodDetail?: string;
+  amount: number;
+  paidAt?: string;
+  receiptUrl?: string;
 }
 
 export interface AppNotification {
@@ -150,7 +166,6 @@ export interface AppNotification {
   isRead: boolean;
   createdAt: string;
 }
-
 
 export interface ManagerPackageRow extends PackageCardData {
   visibility: "published" | "hidden";
@@ -186,4 +201,45 @@ export interface UserProfile {
     businessAddress: string;
     businessImage: string | null;
   } | null;
+}
+
+// Payment and transaction types
+
+export interface TransactionRow {
+  _id: string;
+  transactionId: string;
+  bookingId: string;
+  packageName: string;
+  customerName: string;
+  amount: number;
+  currency: string;
+  method: string;
+  methodDetail?: string;
+  status: TransactionStatus;
+  failureReason?: string;
+  paidAt?: string;
+  createdAt: string;
+}
+
+export interface TransactionDetail extends TransactionRow {
+  customerEmail?: string;
+  receiptUrl?: string;
+}
+
+export interface PaymentSummary {
+  totalReceived: number;
+  successfulTransactions: number;
+  pendingAmount: number;
+  awaitingCount: number;
+}
+
+export interface VerifyResult {
+  status: "paid" | "processing" | "incomplete" | "failed" | "refunded";
+  transactionId: string;
+  bookingId: string;
+  amount: number;
+  method?: string;
+  methodDetail?: string;
+  receiptUrl?: string;
+  paidAt?: string;
 }

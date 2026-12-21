@@ -38,3 +38,6 @@ export function getSafeRedirect(
 
 export const formatPrice = (amount: number) =>
   `${amount.toLocaleString("en-US")} BDT`;
+
+export const formatMethod = (method: string, detail?: string) =>
+  detail ?? method.replaceAll("_", " ").replace(/^\w/, (c) => c.toUpperCase());

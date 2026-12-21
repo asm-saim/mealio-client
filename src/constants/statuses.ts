@@ -121,3 +121,18 @@ export function getPaymentDisplay(
 
   return PAYMENT_STATUS_META[payment];
 }
+
+export type TransactionStatus = "pending" | "paid" | "failed" | "refunded";
+
+export const TRANSACTION_STATUS_META: Record<TransactionStatus, { label: string; className: string }> = {
+  pending: { label: "Pending", className: "bg-amber-100 text-amber-900 border-amber-200" },
+  paid: { label: "Paid", className: "bg-emerald-100 text-emerald-900 border-emerald-200" },
+  failed: { label: "Failed", className: "bg-red-100 text-red-900 border-red-200" },
+  refunded: { label: "Refunded", className: "bg-violet-100 text-violet-900 border-violet-200" },
+};
+
+export const FAILURE_REASON_LABELS: Record<string, string> = {
+  expired: "The payment page expired before payment",
+  setup_failed: "The payment could not be started",
+  duplicate_payment: "Duplicate payment (refunded automatically)",
+};
