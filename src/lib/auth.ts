@@ -43,35 +43,45 @@ export const auth = betterAuth({
     },
   },
 
+
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
-      if (ctx.path !== "/sign-up/email") return;
+      const isSignUp = ctx.path === "/sign-up/email";
+      const isUpdate = ctx.path === "/update-user";
+      if (!isSignUp && !isUpdate) return;
 
-      const { name, password, phone, image } = (ctx.body ?? {}) as Record<string, unknown>;
+      const body = (ctx.body ?? {}) as Record<string, unknown>;
       const fail = (message: string): never => {
         throw new APIError("BAD_REQUEST", { message });
       };
 
-      const cleanName = String(name ?? "").trim();
-      if (cleanName.length < 2 || cleanName.length > 60) {
-        fail("Name must be between 2 and 60 characters");
+      if (isUpdate && ("role" in body || "isActive" in body)) {
+        fail("You can't change that field");
       }
 
-      const pw = String(password ?? "");
-      if (!/[A-Z]/.test(pw) || !/[a-z]/.test(pw) || !/\d/.test(pw)) {
-        fail("Password must include an uppercase letter, a lowercase letter and a number");
+      if (isSignUp || body.name !== undefined) {
+        const name = String(body.name ?? "").trim();
+        if (name.length < 2 || name.length > 60) fail("Name must be between 2 and 60 characters");
       }
 
-      if (phone && !/^(\+?88)?01[3-9]\d{8}$/.test(String(phone))) {
+      if (isSignUp) {
+        const password = String(body.password ?? "");
+        if (!/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/\d/.test(password)) {
+          fail("Password must include an uppercase letter, a lowercase letter and a number");
+        }
+      }
+
+      if (body.phone && !/^(\+?88)?01[3-9]\d{8}$/.test(String(body.phone))) {
         fail("Enter a valid Bangladeshi mobile number");
       }
 
-      if (image && !/^https:\/\//.test(String(image))) {
+      if (body.image && !/^https:\/\//.test(String(body.image))) {
         fail("Profile image must be a valid https URL");
       }
     }),
   },
-  
+
+
   databaseHooks: {
     user: {
       create: {
