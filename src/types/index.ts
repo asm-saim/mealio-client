@@ -1,6 +1,6 @@
 
 import type { FoodCategory } from "@/constants/food";
-import type { BookingStatus, PaymentStatus } from "@/constants/statuses";
+import type { BookingStatus, PaymentStatus, Role } from "@/constants/statuses";
 
 export interface PageMeta {
   total: number;
@@ -129,6 +129,7 @@ export interface BookingDetail {
   guestCount: number;
   specialRequirements?: string;
   rejectionReason?: string;
+  completedAt?: string;
   totalAmount: number;
   status: BookingStatus;
   paymentStatus: PaymentStatus;
@@ -148,4 +149,41 @@ export interface AppNotification {
   link?: string;
   isRead: boolean;
   createdAt: string;
+}
+
+
+export interface ManagerPackageRow extends PackageCardData {
+  visibility: "published" | "hidden";
+  createdAt: string;
+}
+
+export interface ManagerPackageDoc {
+  _id: string;
+  name: string;
+  description: string;
+  categoryId: string;
+  image: string;
+  gallery: string[];
+  pricePerPerson: number;
+  minGuests: number;
+  additionalInfo?: string;
+  visibility: "published" | "hidden";
+  menuItems: MenuItem[];
+}
+
+export interface UserProfile {
+  id: string;
+  name: string;
+  email: string;
+  image: string | null;
+  phone: string;
+  role: Role;
+  createdAt: string | null;
+  business: {
+    businessName: string;
+    businessDescription: string;
+    businessPhone: string;
+    businessAddress: string;
+    businessImage: string | null;
+  } | null;
 }

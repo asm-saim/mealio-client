@@ -38,3 +38,15 @@ export function timeAgo(iso: string) {
   const days = Math.floor(hours / 24);
   return `${days} day${days > 1 ? "s" : ""} ago`;
 }
+
+
+/** "Today", "Tomorrow", "In 5 days", "3 days ago" (Bangladesh calendar days) */
+export function relativeEventDay(iso: string) {
+  const eventDay = Date.parse(`${iso.slice(0, 10)}T00:00:00Z`);
+  const today = Date.parse(`${todayInDhaka()}T00:00:00Z`);
+  const diff = Math.round((eventDay - today) / 86_400_000);
+  if (diff === 0) return "Today";
+  if (diff === 1) return "Tomorrow";
+  if (diff === -1) return "Yesterday";
+  return diff > 0 ? `In ${diff} days` : `${-diff} days ago`;
+}
