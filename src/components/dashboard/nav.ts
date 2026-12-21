@@ -2,6 +2,7 @@ import {
   CalendarCheck,
   CalendarDays,
   ClipboardList,
+  CreditCard,
   LayoutDashboard,
   Package,
   PackageSearch,
@@ -32,63 +33,157 @@ export const DASHBOARD_NAV: Record<Role, NavSection[]> = {
   customer: [
     {
       title: "Overview",
-      items: [{ label: "Dashboard", href: "/dashboard/customer", icon: LayoutDashboard, exact: true }],
+      items: [
+        {
+          label: "Dashboard",
+          href: "/dashboard/customer",
+          icon: LayoutDashboard,
+          exact: true,
+        },
+      ],
     },
     {
       title: "Catering",
       items: [
-        { label: "Explore Packages", href: "/dashboard/customer/packages", icon: PackageSearch },
-        { label: "My Bookings", href: "/dashboard/customer/bookings", icon: CalendarCheck },
+        {
+          label: "Explore Packages",
+          href: "/dashboard/customer/packages",
+          icon: PackageSearch,
+        },
+        {
+          label: "My Bookings",
+          href: "/dashboard/customer/bookings",
+          icon: CalendarCheck,
+        },
+        {
+          label: "Payments",
+          href: "/dashboard/customer/payments",
+          icon: CreditCard,
+        },
       ],
     },
     {
       title: "Account",
-      items: [{ label: "Profile", href: "/dashboard/customer/profile", icon: User }],
+      items: [
+        {
+          label: "Profile",
+          href: "/dashboard/customer/profile",
+          icon: User,
+        },
+      ],
     },
   ],
+
   manager: [
     {
       title: "Overview",
-      items: [{ label: "Dashboard", href: "/dashboard/manager", icon: LayoutDashboard, exact: true }],
+      items: [
+        {
+          label: "Dashboard",
+          href: "/dashboard/manager",
+          icon: LayoutDashboard,
+          exact: true,
+        },
+      ],
     },
     {
       title: "Business",
       items: [
-        { label: "Packages", href: "/dashboard/manager/packages", icon: Package },
-        { label: "Booking Requests", href: "/dashboard/manager/bookings", icon: ClipboardList },
-        { label: "Confirmed Events", href: "/dashboard/manager/events", icon: CalendarDays },
-        { label: "Payments & Revenue", href: "/dashboard/manager/payments", icon: Wallet },
+        {
+          label: "Packages",
+          href: "/dashboard/manager/packages",
+          icon: Package,
+        },
+        {
+          label: "Booking Requests",
+          href: "/dashboard/manager/bookings",
+          icon: ClipboardList,
+        },
+        {
+          label: "Confirmed Events",
+          href: "/dashboard/manager/events",
+          icon: CalendarDays,
+        },
+        {
+          label: "Payments & Revenue",
+          href: "/dashboard/manager/payments",
+          icon: Wallet,
+        },
       ],
     },
     {
       title: "Account",
-      items: [{ label: "Profile", href: "/dashboard/manager/profile", icon: User }],
+      items: [
+        {
+          label: "Profile",
+          href: "/dashboard/manager/profile",
+          icon: User,
+        },
+      ],
     },
   ],
+
   admin: [
     {
       title: "Overview",
-      items: [{ label: "Dashboard", href: "/dashboard/admin", icon: LayoutDashboard, exact: true }],
+      items: [
+        {
+          label: "Dashboard",
+          href: "/dashboard/admin",
+          icon: LayoutDashboard,
+          exact: true,
+        },
+      ],
     },
     {
       title: "People",
       items: [
-        { label: "Catering Managers", href: "/dashboard/admin/managers", icon: UserCog },
-        { label: "Customers", href: "/dashboard/admin/customers", icon: Users },
+        {
+          label: "Catering Managers",
+          href: "/dashboard/admin/managers",
+          icon: UserCog,
+        },
+        {
+          label: "Customers",
+          href: "/dashboard/admin/customers",
+          icon: Users,
+        },
       ],
     },
     {
       title: "Platform",
       items: [
-        { label: "Packages", href: "/dashboard/admin/packages", icon: Package },
-        { label: "Categories", href: "/dashboard/admin/categories", icon: Tags },
-        { label: "Bookings", href: "/dashboard/admin/bookings", icon: CalendarCheck },
-        { label: "Transactions", href: "/dashboard/admin/transactions", icon: Receipt },
+        {
+          label: "Packages",
+          href: "/dashboard/admin/packages",
+          icon: Package,
+        },
+        {
+          label: "Categories",
+          href: "/dashboard/admin/categories",
+          icon: Tags,
+        },
+        {
+          label: "Bookings",
+          href: "/dashboard/admin/bookings",
+          icon: CalendarCheck,
+        },
+        {
+          label: "Transactions",
+          href: "/dashboard/admin/transactions",
+          icon: Receipt,
+        },
       ],
     },
     {
       title: "Account",
-      items: [{ label: "Profile", href: "/dashboard/admin/profile", icon: User }],
+      items: [
+        {
+          label: "Profile",
+          href: "/dashboard/admin/profile",
+          icon: User,
+        },
+      ],
     },
   ],
 };
