@@ -11,6 +11,7 @@ import { getErrorStatus } from "@/lib/api";
 import { bookingsApi } from "@/services/bookings";
 import { CancelBookingButton } from "./BookingActions";
 import { BookingDetailView } from "./BookingDetailView";
+import { PayNowButton } from "@/components/payments/PayNowButton";
 
 export function CustomerBookingDetails({ id }: { id: string }) {
   const { data, isPending, isError, error, refetch } = useQuery({
@@ -51,14 +52,29 @@ export function CustomerBookingDetails({ id }: { id: string }) {
     );
   }
 
+  const canPay =
+    data.status === "completed" &&
+    ["unpaid", "failed", "pending"].includes(data.paymentStatus);
+
   return (
     <div>
       {back}
       <BookingDetailView
         booking={data}
         viewer="customer"
-        actions={data.status === "pending" ? <CancelBookingButton id={data._id} /> : undefined}
-        // Part 12 adds the "Pay now" button here once the booking is Completed and unpaid
+        actions={
+          data.status === "pending" ? (
+            <CancelBookingButton id={data._id} />
+          ) : undefined
+        }
+        paymentAction={
+          canPay ? (
+            <PayNowButton
+              bookingId={data._id}
+              paymentStatus={data.paymentStatus}
+            />
+          ) : undefined
+        }
       />
     </div>
   );

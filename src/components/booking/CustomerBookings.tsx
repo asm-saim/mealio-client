@@ -14,6 +14,7 @@ import type { BookingListItem } from "@/types";
 import { CancelBookingButton } from "./BookingActions";
 import { FilterTabs, STATUS_OPTIONS } from "./ListParts";
 import { PaymentBadge, StatusBadge } from "./StatusBadge";
+import { PayNowButton } from "@/components/payments/PayNowButton";
 
 const columns: Column<BookingListItem>[] = [
   {
@@ -55,7 +56,11 @@ const columns: Column<BookingListItem>[] = [
     header: "Payment",
     cell: (b) => <PaymentBadge status={b.status} paymentStatus={b.paymentStatus} />,
   },
-  { key: "status", header: "Status", cell: (b) => <StatusBadge status={b.status} /> },
+  {
+    key: "status",
+    header: "Status",
+    cell: (b) => <StatusBadge status={b.status} />,
+  },
   {
     key: "actions",
     header: "Actions",
@@ -70,7 +75,13 @@ const columns: Column<BookingListItem>[] = [
         >
           View
         </Button>
+
         {b.status === "pending" && <CancelBookingButton id={b._id} compact />}
+
+        {b.status === "completed" &&
+          ["unpaid", "failed", "pending"].includes(b.paymentStatus) && (
+            <PayNowButton bookingId={b._id} paymentStatus={b.paymentStatus} compact />
+          )}
       </div>
     ),
   },
@@ -84,7 +95,7 @@ export function CustomerBookings() {
     queryKey: ["bookings", "mine", status, page],
     queryFn: () => bookingsApi.mine({ status, page, limit: 10 }),
     placeholderData: keepPreviousData,
-    refetchInterval: 30_000, // status changes made by the caterer show up without a reload
+    refetchInterval: 30_000,
     refetchOnWindowFocus: true,
   });
 
@@ -129,7 +140,11 @@ export function CustomerBookings() {
         }}
         pagination={
           query.data
-            ? { page: query.data.meta.page, totalPages: query.data.meta.totalPages, onChange: setPage }
+            ? {
+                page: query.data.meta.page,
+                totalPages: query.data.meta.totalPages,
+                onChange: setPage,
+              }
             : undefined
         }
       />
