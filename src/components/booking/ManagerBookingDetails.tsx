@@ -9,8 +9,8 @@ import { PageLoader } from "@/components/shared/Loader";
 import { Button } from "@/components/ui/button";
 import { getErrorStatus } from "@/lib/api";
 import { bookingsApi } from "@/services/bookings";
-import { ManagerBookingActions } from "./BookingActions";
 import { BookingDetailView } from "./BookingDetailView";
+import { EventStatusButton, ManagerBookingActions } from "./BookingActions";
 
 export function ManagerBookingDetails({ id }: { id: string }) {
   const { data, isPending, isError, error, refetch } = useQuery({
@@ -26,7 +26,7 @@ export function ManagerBookingDetails({ id }: { id: string }) {
       render={<Link href="/dashboard/manager/bookings" />}
       nativeButton={false}
       variant="ghost"
-      className="-ml-3 mb-4"
+      className="mb-4 -ml-3"
     >
       <ArrowLeft className="size-4" /> Booking requests
     </Button>
@@ -57,7 +57,13 @@ export function ManagerBookingDetails({ id }: { id: string }) {
       <BookingDetailView
         booking={data}
         viewer="manager"
-        actions={data.status === "pending" ? <ManagerBookingActions id={data._id} /> : undefined}
+        actions={
+          data.status === "pending" ? (
+            <ManagerBookingActions id={data._id} />
+          ) : (
+            <EventStatusButton id={data._id} status={data.status} />
+          )
+        }
       />
     </div>
   );

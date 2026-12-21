@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { getErrorMessage } from "@/lib/api";
 import { bookingsApi } from "@/services/bookings";
+import type { BookingStatus } from "@/constants/statuses";
 
 function useRefresh(id: string) {
   const queryClient = useQueryClient();
@@ -141,6 +142,94 @@ export function ManagerBookingActions({ id, compact }: { id: string; compact?: b
           onChange={(e) => setReason(e.target.value)}
         />
       </ConfirmDialog>
+    </>
+  );
+}
+
+
+interface EventStep {
+  to: "preparation" | "in_progress" | "completed";
+  label: string;
+  title: string;
+  description: string;
+  done: string;
+}
+
+const EVENT_STEPS: Partial<Record<BookingStatus, EventStep>> = {
+  confirmed: {
+    to: "preparation",
+    label: "Start preparation",
+    title: "Start preparing for this event?",
+    description: "The customer will be notified that preparation has started.",
+    done: "Preparation started. The customer has been notified.",
+  },
+  preparation: {
+    to: "in_progress",
+    label: "Mark in progress",
+    title: "Mark this event as in progress?",
+    description:
+      "Use this once the catering service is being provided. The customer will be notified.",
+    done: "Event is now in progress. The customer has been notified.",
+  },
+  in_progress: {
+    to: "completed",
+    label: "Mark as completed",
+    title: "Mark this event as completed?",
+    description:
+      "Confirm that the catering service was delivered. The customer will be notified and can then pay the full booking amount. This can't be undone.",
+    done: "Event completed. The customer can now pay.",
+  },
+};
+
+export function EventStatusButton({
+  id,
+  status,
+  compact,
+}: {
+  id: string;
+  status: BookingStatus;
+  compact?: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const refresh = useRefresh(id);
+  const step = EVENT_STEPS[status];
+
+  const mutation = useMutation({
+    mutationFn: async () => {
+      if (step) await bookingsApi.setStatus(id, step.to);
+    },
+    onSuccess: async () => {
+      toast.success(step?.done ?? "Event updated");
+      setOpen(false);
+      await refresh();
+    },
+    onError: async (error) => {
+      toast.error(getErrorMessage(error));
+      setOpen(false);
+      await refresh(); // the status may have changed; show the latest
+    },
+  });
+
+  if (!step) return null;
+
+  return (
+    <>
+      <Button
+        size={compact ? "sm" : "default"}
+        variant={step.to === "completed" ? "accent" : "default"}
+        onClick={() => setOpen(true)}
+      >
+        {step.label}
+      </Button>
+      <ConfirmDialog
+        open={open}
+        onOpenChange={setOpen}
+        title={step.title}
+        description={step.description}
+        confirmLabel={step.label}
+        loading={mutation.isPending}
+        onConfirm={() => mutation.mutate()}
+      />
     </>
   );
 }
