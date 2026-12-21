@@ -1,9 +1,12 @@
 import {
   BOOKING_STATUS_META,
   getPaymentDisplay,
+  TRANSACTION_STATUS_META,
   type BookingStatus,
   type PaymentStatus,
+  type TransactionStatus,
 } from "@/constants/statuses";
+
 import { cn } from "@/lib/utils";
 
 const base =
@@ -24,5 +27,16 @@ export function PaymentBadge({
   className?: string;
 }) {
   const meta = getPaymentDisplay(status, paymentStatus);
+  return <span className={cn(base, meta.className, className)}>{meta.label}</span>;
+}
+
+export function TransactionBadge({
+  status,
+  className,
+}: {
+  status: TransactionStatus;
+  className?: string;
+}) {
+  const meta = TRANSACTION_STATUS_META[status];
   return <span className={cn(base, meta.className, className)}>{meta.label}</span>;
 }
