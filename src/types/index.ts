@@ -146,6 +146,9 @@ export interface BookingDetail {
     address: string | null;
   } | null;
   payment: BookingPayment | null;
+  cancelReason?: string;
+  flagged?: boolean;
+  adminNote?: string;
 }
 
 export interface BookingPayment {
@@ -242,4 +245,89 @@ export interface VerifyResult {
   methodDetail?: string;
   receiptUrl?: string;
   paidAt?: string;
+}
+
+export interface AdminUserRow {
+  _id: string;
+  name: string;
+  email: string;
+  image?: string | null;
+  phone?: string;
+  role: Role;
+  isActive: boolean;
+  createdAt?: string;
+  businessName?: string;
+  bookingCount: number;
+  packageCount: number;
+}
+
+export interface LookupUser {
+  id: string;
+  name: string;
+  email: string;
+  image: string | null;
+  role: Role;
+  isActive: boolean;
+}
+
+export interface AdminUserDetail {
+  id: string;
+  name: string;
+  email: string;
+  image: string | null;
+  phone: string;
+  role: Role;
+  isActive: boolean;
+  emailVerified: boolean;
+  createdAt: string | null;
+  business: {
+    businessName: string;
+    businessDescription: string;
+    businessPhone: string;
+    businessAddress: string;
+    businessImage: string | null;
+  } | null;
+  stats: { bookings: number; completed: number; packages: number; published: number; paidTotal: number };
+}
+
+export interface ManagerOption {
+  id: string;
+  name: string;
+}
+
+export interface AdminPackageRow {
+  _id: string;
+  name: string;
+  image: string;
+  pricePerPerson: number;
+  minGuests: number;
+  visibility: "published" | "hidden";
+  isFeatured: boolean;
+  ownerSuspended?: boolean;
+  menuItemCount: number;
+  managerId: string;
+  managerName?: string;
+  category?: { _id: string; name: string; slug: string };
+  createdAt: string;
+}
+
+export interface AdminBookingRow extends BookingListItem {
+  managerName?: string;
+  flagged?: boolean;
+  adminNote?: string;
+}
+
+export interface AdminTransactionRow extends TransactionRow {
+  managerName?: string;
+}
+
+export interface TransactionsSummary {
+  totalRevenue: number;
+  paidCount: number;
+  pendingCount: number;
+  failedCount: number;
+  refundedCount: number;
+  refundedAmount: number;
+  awaitingAmount: number;
+  awaitingCount: number;
 }

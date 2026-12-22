@@ -70,6 +70,7 @@ interface PackageFormProps {
   mode: "create" | "edit";
   packageId?: string;
   defaultValues?: Partial<PackageFormValues>;
+  backHref?: string;
 }
 
 /** Loads the categories first, so the category select already has its options when the form mounts. */
@@ -98,6 +99,7 @@ function PackageFormFields({
   packageId,
   defaultValues,
   categories,
+  backHref = "/dashboard/manager/packages",
 }: PackageFormProps & { categories: Category[] }) {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -155,10 +157,11 @@ function PackageFormFields({
       else await managerPackagesApi.create(payload);
 
       await queryClient.invalidateQueries({ queryKey: ["manager-packages"] });
+      await queryClient.invalidateQueries({ queryKey: ["admin"] });
       if (packageId) await queryClient.invalidateQueries({ queryKey: ["manager-package", packageId] });
 
       toast.success(mode === "edit" ? "Package updated" : "Package created");
-      router.push("/dashboard/manager/packages");
+      router.push(backHref);
     } catch (error) {
       const fieldErrors = getFieldErrors(error).filter((e) =>
         ROOT_FIELDS.includes(e.field.split(".")[0])
@@ -440,7 +443,7 @@ function PackageFormFields({
 
       <div className="flex flex-wrap justify-end gap-3">
         <Button
-          render={<Link href="/dashboard/manager/packages" />}
+          render={<Link href={backHref} />}
           nativeButton={false}
           variant="outline"
           size="lg"

@@ -120,6 +120,23 @@ export function BookingDetailView({
         </div>
       )}
 
+      {booking.status === "cancelled" && booking.cancelReason && (
+        <div
+          role="alert"
+          className="border-destructive/30 bg-destructive/10 text-destructive rounded-xl border px-5 py-4 text-sm"
+        >
+          <p className="font-semibold">This booking was cancelled by a Mealio administrator.</p>
+          <p className="mt-1">Reason: {booking.cancelReason}</p>
+        </div>
+      )}
+
+      {viewer === "admin" && booking.flagged && (
+        <div className="rounded-xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-900">
+          <p className="font-semibold">Flagged for review</p>
+          {booking.adminNote && <p className="mt-1">Note: {booking.adminNote}</p>}
+        </div>
+      )}
+
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-6">
           <Card title="Event details">
@@ -279,8 +296,8 @@ export function BookingDetailView({
             />
           </Card>
 
-          {viewer === "customer" && booking.manager && (
-            <Card title="Your caterer">
+          {viewer !== "manager" && booking.manager && (
+            <Card title={viewer === "customer" ? "Your caterer" : "Caterer"}>
               <p className="font-semibold">
                 {booking.manager.businessName}
               </p>

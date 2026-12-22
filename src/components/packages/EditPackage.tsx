@@ -32,7 +32,7 @@ function toFormValues(doc: ManagerPackageDoc): Partial<PackageFormValues> {
   };
 }
 
-export function EditPackage({ id }: { id: string }) {
+export function EditPackage({ id, backHref }: { id: string; backHref?: string }) {
   const query = useQuery({
     // Separate, never-cached key: the form must always start from fresh data
     queryKey: ["manager-package", id, "edit"],
@@ -56,5 +56,12 @@ export function EditPackage({ id }: { id: string }) {
     );
   }
 
-  return <PackageForm mode="edit" packageId={id} defaultValues={toFormValues(query.data)} />;
+  return (
+    <PackageForm
+      mode="edit"
+      packageId={id}
+      defaultValues={toFormValues(query.data)}
+      backHref={backHref}
+    />
+  );
 }
