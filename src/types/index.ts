@@ -331,3 +331,95 @@ export interface TransactionsSummary {
   awaitingAmount: number;
   awaitingCount: number;
 }
+
+export interface MonthPoint {
+  month: string;
+  label: string;
+  fullLabel: string;
+  amount: number;
+  bookings: number;
+}
+
+export interface StatusCount {
+  status: BookingStatus;
+  count: number;
+}
+
+export interface PopularPackage {
+  packageId: string;
+  name: string;
+  image: string;
+  bookings: number;
+  guests: number;
+  revenue: number;
+}
+
+export interface ManagerBookingStat {
+  managerId: string;
+  name: string;
+  bookings: number;
+  completed: number;
+  revenue: number;
+}
+
+export interface AwaitingBooking extends BookingListItem {
+  managerName?: string;
+  completedAt?: string;
+}
+
+export interface CustomerAnalytics {
+  stats: {
+    totalBookings: number;
+    pending: number;
+    confirmed: number;
+    completed: number;
+    totalPaid: number;
+    paymentsMade: number;
+    awaitingCount: number;
+    awaitingAmount: number;
+  };
+  statusDistribution: StatusCount[];
+  monthly: MonthPoint[];
+  recent: BookingListItem[];
+}
+
+export interface ManagerAnalytics {
+  stats: {
+    packages: number;
+    publishedPackages: number;
+    totalRequests: number;
+    pending: number;
+    confirmed: number;
+    completed: number;
+    revenue: number;
+    successfulTransactions: number;
+    awaitingCount: number;
+    awaitingAmount: number;
+  };
+  statusDistribution: StatusCount[];
+  monthly: MonthPoint[];
+  popularPackages: PopularPackage[];
+  recent: BookingListItem[];
+}
+
+export interface AdminAnalytics {
+  stats: {
+    customers: number;
+    managers: number;
+    activeManagers: number;
+    packages: number;
+    publishedPackages: number;
+    totalBookings: number;
+    completedEvents: number;
+    revenue: number;
+    successfulTransactions: number;
+    awaitingCount: number;
+    awaitingAmount: number;
+  };
+  statusDistribution: StatusCount[];
+  monthly: MonthPoint[];
+  popularPackages: PopularPackage[];
+  bookingsPerManager: ManagerBookingStat[];
+  awaiting: AwaitingBooking[];
+  recent: AdminBookingRow[];
+}

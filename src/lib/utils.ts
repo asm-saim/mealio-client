@@ -41,3 +41,6 @@ export const formatPrice = (amount: number) =>
 
 export const formatMethod = (method: string, detail?: string) =>
   detail ?? method.replaceAll("_", " ").replace(/^\w/, (c) => c.toUpperCase());
+
+export const formatCompact = (n: number) =>
+  new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n);
