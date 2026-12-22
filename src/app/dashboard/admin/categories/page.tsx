@@ -1,7 +1,16 @@
-import { ComingSoon } from "@/components/dashboard/ComingSoon";
+import { AdminCategories } from "@/components/admin/AdminCategories";
+import { DashboardPageHeader } from "@/components/dashboard/DashboardPageHeader";
 
 export const metadata = { title: "Manage Categories" };
 
-export default function Page() {
-  return <ComingSoon title="Manage Categories" part={13} />;
+export default function AdminCategoriesPage() {
+  return (
+    <div className="space-y-6">
+      <DashboardPageHeader
+        title="Manage Categories"
+        description="The catering categories customers use to browse and filter packages."
+      />
+      <AdminCategories />
+    </div>
+  );
 }
