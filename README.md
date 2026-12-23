@@ -35,8 +35,8 @@
 
 | Role | Email | Password |
 |---|---|---|
-| **Admin** (manages users, packages, categories, bookings, sees all payments) | `your-admin@email.com` | `your-admin-password` |
-| **Catering Manager** (lists packages, handles booking requests and events) | `rahim.manager@example.com` | `your-manager-password` |
+| **Admin** (manages users, packages, categories, bookings, sees all payments) | `admin@mealio.com` | `pass@123` |
+| **Catering Manager** (lists packages, handles booking requests and events) | `rahim.manager@example.com` | `manager@123` |
 | **Customer** (books catering, pays after the event) | `test.customer@example.com` | `Test@12345` |
 
 A second manager, `nusrat.manager@example.com`, uses the same manager password.
