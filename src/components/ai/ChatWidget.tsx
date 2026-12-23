@@ -29,7 +29,7 @@ const uid = () => `m${Date.now()}-${counter++}`;
 
 function AssistantSparkles() {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-6 shrink-0">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-6 shrink-0 sm:size-5">
       <path d="M14 5c.9 5.200 2.800 7.100 8 8-5.200.9-7.100 2.800-8 8-.9-5.200-2.800-7.100-8-8 5.200-.9 7.100-2.800 8-8Z" />
       <path d="M5.500 2c.4 2.300 1.200 3.100 3.500 3.500-2.300.4-3.100 1.200-3.500 3.500-.4-2.300-1.200-3.100-3.500-3.500 2.300-.4 3.100-1.200 3.500-3.500Z" />
       <circle cx="4" cy="19" r="1.750" />
@@ -227,12 +227,12 @@ export function ChatWidget() {
         whileTap={{ scale: 0.96 }}
         aria-label={open ? "Close Mealio Assistant" : "Open Mealio Assistant"}
         aria-expanded={open}
-        className={`bg-[linear-gradient(100deg,#ff6041_5%,#cc3a1f_38%,#8c2450_66%,#043148_100%)] focus-visible:outline-ring fixed right-6 bottom-6 z-40 flex h-14 items-center justify-center gap-2.5 rounded-full border border-white/40 bg-origin-border font-semibold whitespace-nowrap text-white shadow-[inset_0_1px_8px_rgba(255,255,255,0.35),inset_8px_-6px_16px_rgba(255,190,150,0.45),0_0_24px_rgba(255,96,65,0.45),0_8px_24px_rgba(4,49,72,0.35)] transition-shadow hover:shadow-[inset_0_1px_10px_rgba(255,255,255,0.45),inset_8px_-6px_18px_rgba(255,190,150,0.55),0_0_34px_rgba(255,96,65,0.65),0_8px_24px_rgba(4,49,72,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 ${
-          open ? "w-14" : "pr-6 pl-5"
+        className={`bg-[linear-gradient(100deg,#ff6041_5%,#cc3a1f_38%,#8c2450_66%,#043148_100%)] focus-visible:outline-ring fixed right-6 bottom-6 z-40 flex h-14 items-center justify-center gap-2.5 rounded-full border border-white/40 bg-origin-border font-semibold whitespace-nowrap text-white shadow-[inset_0_1px_8px_rgba(255,255,255,0.35),inset_8px_-6px_16px_rgba(255,190,150,0.45),0_0_24px_rgba(255,96,65,0.45),0_8px_24px_rgba(4,49,72,0.35)] transition-shadow hover:shadow-[inset_0_1px_10px_rgba(255,255,255,0.45),inset_8px_-6px_18px_rgba(255,190,150,0.55),0_0_34px_rgba(255,96,65,0.65),0_8px_24px_rgba(4,49,72,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-12 sm:gap-2 sm:text-sm ${
+          open ? "w-14 sm:w-12" : "pr-6 pl-5 sm:pr-4 sm:pl-3.5"
         }`}
       >
         {open ? (
-          <X className="size-6" />
+          <X className="size-6 sm:size-5" />
         ) : (
           <>
             <AssistantSparkles />
