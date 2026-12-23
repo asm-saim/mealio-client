@@ -98,7 +98,7 @@ export function ChatWidget() {
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ duration: 0.2 }}
             onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-            className="bg-background fixed inset-x-3 top-24 bottom-24 z-40 flex flex-col overflow-hidden rounded-2xl border shadow-2xl sm:inset-x-auto sm:top-auto sm:right-6 sm:bottom-24 sm:h-[600px] sm:max-h-[calc(100svh-8rem)] sm:w-[390px]"
+            className="bg-background fixed inset-x-3 top-24 bottom-24 z-40 flex flex-col overflow-hidden rounded-2xl border shadow-2xl sm:inset-x-auto sm:top-32 sm:right-6 sm:bottom-24 sm:h-auto sm:w-[390px]"
           >
             <header className="bg-navy flex items-center gap-3 px-4 py-3 text-white">
               <span className="bg-coral text-foreground grid size-9 place-items-center rounded-full">

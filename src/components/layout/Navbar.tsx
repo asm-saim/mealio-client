@@ -63,10 +63,10 @@ export function Navbar() {
               </span>
 
               <a
-                href="tel:+8801000000000"
+                href="tel:+8801700000000"
                 className="flex items-center gap-2 hover:text-white"
               >
-                <Phone className="size-3.5" /> +880 1000 000000
+                <Phone className="size-3.5" /> +880 1700 000000
               </a>
             </div>
           </div>

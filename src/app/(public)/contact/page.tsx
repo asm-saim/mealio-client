@@ -12,7 +12,7 @@ export const metadata = {
 
 const INFO = [
   { icon: MapPin, label: "Address", value: "Dhaka, Bangladesh" },
-  { icon: Phone, label: "Phone", value: "+880 1000 000000", href: "tel:+8801000000000" },
+  { icon: Phone, label: "Phone", value: "+880 1700 000000", href: "tel:+8801700000000" },
   { icon: Mail, label: "Email", value: "hello@mealio.com", href: "mailto:hello@mealio.com" },
   { icon: Clock, label: "Hours", value: "Open daily, 8:00 am – 10:00 pm" },
 ];

@@ -116,8 +116,8 @@ export async function Footer() {
               </li>
               <li className="flex gap-3">
                 <Phone className="text-coral mt-0.5 size-4 shrink-0" />
-                <a href="tel:+8801000000000" className={linkClass}>
-                  +880 1000 000000
+                <a href="tel:+8801700000000" className={linkClass}>
+                  +880 1700 000000
                 </a>
               </li>
               <li className="flex gap-3">
@@ -136,7 +136,7 @@ export async function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row">
           <p>© {await getCurrentYear()} Mealio. All rights reserved.</p>
-          <p>Catering made simple.</p>
+          <p>Crafted for memorable occasions</p>
         </div>
       </div>
     </footer>
