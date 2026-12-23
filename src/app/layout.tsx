@@ -9,12 +9,21 @@ const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.BETTER_AUTH_URL ?? "http://localhost:3000"),
   title: {
     default: "Mealio | Catering Service Management Platform",
     template: "%s | Mealio",
   },
   description:
     "Discover, compare and book professional catering packages for weddings, birthdays, corporate events and more.",
+  openGraph: {
+    type: "website",
+    siteName: "Mealio",
+    title: "Mealio | Catering Service Management Platform",
+    description:
+      "Discover, compare and book professional catering packages for weddings, birthdays, corporate events and more.",
+    images: ["/hero/wedding.jpg"],
+  },
 };
 
 export default function RootLayout({

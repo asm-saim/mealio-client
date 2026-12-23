@@ -1,3 +1,4 @@
+import { ChatWidget } from "@/components/ai/ChatWidget";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 import { type DashboardUser, SidebarContent } from "@/components/dashboard/DashboardSidebar";
 import { DeactivatedNotice } from "@/components/dashboard/DeactivatedNotice";
@@ -33,6 +34,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <DashboardHeader role={role} user={user} />
         <main className="p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
+
+      {role === "customer" && <ChatWidget />}
     </div>
   );
 }

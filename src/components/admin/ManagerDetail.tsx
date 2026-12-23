@@ -15,8 +15,8 @@ import { getErrorStatus } from "@/lib/api";
 import { formatEventDate } from "@/lib/date";
 import { formatPrice } from "@/lib/utils";
 import { adminApi } from "@/services/admin";
-import { AdminBookings } from "./AdminBookings";
-import { AdminPackages } from "./AdminPackages";
+import { AdminBookings } from "@/components/admin/AdminBookings";
+import { AdminPackages } from "@/components/admin/AdminPackages";
 import { ActiveBadge, RoleBadge } from "./badges";
 import { UserStatusAction } from "./UserStatusAction";
 

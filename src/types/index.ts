@@ -423,3 +423,12 @@ export interface AdminAnalytics {
   awaiting: AwaitingBooking[];
   recent: AdminBookingRow[];
 }
+
+export interface ChatSuggestion {
+  id: string;
+  name: string;
+  image: string;
+  pricePerPerson: number;
+  minGuests: number;
+  category: string;
+}
