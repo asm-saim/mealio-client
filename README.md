@@ -24,7 +24,7 @@
 
 | Resource | URL |
 |---|---|
-| **Live Site** | [mealio-v1.vercel.app](https://mealio-v1/vercel.app/) |
+| **Live Site** | [mealio-v1.vercel.app](https://mealio-v1.vercel.app/) |
 | **API (Server)** | [mealio-server.vercel.app](https://mealio-server.vercel.app/api/health) |
 | **Server Repository** | [github.com/asm-saim/mealio-server](https://github.com/asm-saim/mealio-server) |
 | **Client Repository** | [github.com/asm-saim/mealio-client](https://github.com/asm-saim/mealio-client) |
