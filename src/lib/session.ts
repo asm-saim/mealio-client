@@ -3,10 +3,20 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "./auth";
 
-// cache() makes layout + page share one lookup per request
-export const getServerSession = cache(async () =>
-  auth.api.getSession({ headers: await headers() })
-);
+// cache() makes layout + page share one lookup per request.
+// A transient auth/DB failure should send the visitor to /login, not crash the
+// Server Component render with a 500 (which also breaks hydration).
+export const getServerSession = cache(async () => {
+  // Keep headers() outside try/catch: Next relies on its prerender rejection
+  // propagating to React to mark the route dynamic.
+  const requestHeaders = await headers();
+  try {
+    return await auth.api.getSession({ headers: requestHeaders });
+  } catch (error) {
+    console.error("Failed to get server session:", error);
+    return null;
+  }
+});
 
 /** Page guard: sends logged-out visitors to /login and brings them back afterwards. */
 export async function requireUser(redirectTo = "/dashboard") {
