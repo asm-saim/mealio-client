@@ -169,55 +169,23 @@ export function HeroSlider() {
 
       {/* Controls */}
       <div className="absolute inset-x-0 bottom-8 z-10">
-        <div className="mx-auto flex max-w-7xl items-center px-6 text-white">
-          <div className="flex items-center gap-3">
-            <span className="font-heading text-lg tabular-nums">
-              {String(index + 1).padStart(2, "0")}
-              <span className="text-white/50"> / {String(total).padStart(2, "0")}</span>
-            </span>
+        <div className="mx-auto flex max-w-7xl px-6 text-white">
+          <div className="flex gap-2">
+            <button
+              onClick={prev}
+              aria-label="Previous slide"
+              className="hover:text-foreground grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white"
+            >
+              <ChevronLeft className="size-5" />
+            </button>
 
-            <div className="flex gap-2">
-              {HERO_SLIDES.map((s, i) => (
-                <button
-                  key={s.id}
-                  onClick={() => setIndex(i)}
-                  aria-label={`Go to slide ${i + 1}`}
-                  aria-current={i === index ? "true" : undefined}
-                  className="relative h-[3px] w-10 overflow-hidden rounded-full bg-white/30 sm:w-14"
-                >
-                  {i === index && (
-                    <motion.span
-                      key={`${index}-${paused}`}
-                      className="bg-coral absolute inset-0 origin-left"
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: paused ? 0 : 1 }}
-                      transition={{
-                        duration: paused ? 0.2 : INTERVAL / 1000,
-                        ease: "linear",
-                      }}
-                    />
-                  )}
-                </button>
-              ))}
-            </div>
-
-            <div className="hidden gap-2 sm:flex">
-              <button
-                onClick={prev}
-                aria-label="Previous slide"
-                className="hover:text-foreground grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white"
-              >
-                <ChevronLeft className="size-5" />
-              </button>
-
-              <button
-                onClick={next}
-                aria-label="Next slide"
-                className="hover:text-foreground grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white"
-              >
-                <ChevronRight className="size-5" />
-              </button>
-            </div>
+            <button
+              onClick={next}
+              aria-label="Next slide"
+              className="hover:text-foreground grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white"
+            >
+              <ChevronRight className="size-5" />
+            </button>
           </div>
         </div>
       </div>
