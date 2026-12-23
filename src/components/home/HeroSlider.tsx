@@ -169,7 +169,7 @@ export function HeroSlider() {
 
       {/* Controls */}
       <div className="absolute inset-x-0 bottom-8 z-10">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 text-white">
+        <div className="mx-auto flex max-w-7xl items-center px-6 text-white">
           <div className="flex items-center gap-3">
             <span className="font-heading text-lg tabular-nums">
               {String(index + 1).padStart(2, "0")}
@@ -200,24 +200,24 @@ export function HeroSlider() {
                 </button>
               ))}
             </div>
-          </div>
 
-          <div className="flex gap-2">
-            <button
-              onClick={prev}
-              aria-label="Previous slide"
-              className="hover:text-foreground grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white"
-            >
-              <ChevronLeft className="size-5" />
-            </button>
+            <div className="hidden gap-2 sm:flex">
+              <button
+                onClick={prev}
+                aria-label="Previous slide"
+                className="hover:text-foreground grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white"
+              >
+                <ChevronLeft className="size-5" />
+              </button>
 
-            <button
-              onClick={next}
-              aria-label="Next slide"
-              className="hover:text-foreground grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white"
-            >
-              <ChevronRight className="size-5" />
-            </button>
+              <button
+                onClick={next}
+                aria-label="Next slide"
+                className="hover:text-foreground grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white"
+              >
+                <ChevronRight className="size-5" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
