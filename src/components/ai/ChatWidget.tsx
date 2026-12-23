@@ -227,8 +227,8 @@ export function ChatWidget() {
         whileTap={{ scale: 0.96 }}
         aria-label={open ? "Close Mealio Assistant" : "Open Mealio Assistant"}
         aria-expanded={open}
-        className={`bg-[linear-gradient(100deg,#ff6041_5%,#cc3a1f_38%,#8c2450_66%,#043148_100%)] focus-visible:outline-ring fixed right-6 bottom-6 z-40 flex h-14 items-center justify-center gap-2.5 rounded-full border border-white/40 bg-origin-border font-semibold whitespace-nowrap text-white shadow-[inset_0_1px_8px_rgba(255,255,255,0.35),inset_8px_-6px_16px_rgba(255,190,150,0.45),0_0_24px_rgba(255,96,65,0.45),0_8px_24px_rgba(4,49,72,0.35)] transition-shadow hover:shadow-[inset_0_1px_10px_rgba(255,255,255,0.45),inset_8px_-6px_18px_rgba(255,190,150,0.55),0_0_34px_rgba(255,96,65,0.65),0_8px_24px_rgba(4,49,72,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-12 sm:gap-2 sm:text-sm ${
-          open ? "w-14 sm:w-12" : "pr-6 pl-5 sm:pr-4 sm:pl-3.5"
+        className={`bg-[linear-gradient(100deg,#ff6041_5%,#cc3a1f_38%,#8c2450_66%,#043148_100%)] focus-visible:outline-ring fixed right-6 bottom-6 z-40 flex h-14 w-14 items-center justify-center gap-2.5 rounded-full border border-white/40 bg-origin-border font-semibold whitespace-nowrap text-white shadow-[inset_0_1px_8px_rgba(255,255,255,0.35),inset_8px_-6px_16px_rgba(255,190,150,0.45),0_0_24px_rgba(255,96,65,0.45),0_8px_24px_rgba(4,49,72,0.35)] transition-shadow hover:shadow-[inset_0_1px_10px_rgba(255,255,255,0.45),inset_8px_-6px_18px_rgba(255,190,150,0.55),0_0_34px_rgba(255,96,65,0.65),0_8px_24px_rgba(4,49,72,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-12 sm:gap-2 sm:text-sm ${
+          open ? "sm:w-12" : "sm:w-auto sm:pr-4 sm:pl-3.5"
         }`}
       >
         {open ? (
@@ -236,7 +236,7 @@ export function ChatWidget() {
         ) : (
           <>
             <AssistantSparkles />
-            Mealio Assistant
+            <span className="hidden sm:inline">Mealio Assistant</span>
           </>
         )}
       </motion.button>
