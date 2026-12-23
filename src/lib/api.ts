@@ -16,19 +16,11 @@ export const api = axios.create({ baseURL, timeout: 15000 });
 // ---- token cache (JWTs live 15 minutes; don't fetch one per request) ----
 let cached: { token: string; expiresAt: number } | null = null;
 let inflight: Promise<string | null> | null = null;
-let sessionKnownInactive = false;
 
 /** Call after sign-in and sign-out so the next request uses the right user's token. */
 export function clearAuthToken() {
   cached = null;
   inflight = null;
-  sessionKnownInactive = false;
-}
-
-/** Avoid calling /api/auth/token (401) once the client knows there is no session. */
-export function setSessionKnownInactive(inactive: boolean) {
-  if (inactive) clearAuthToken();
-  sessionKnownInactive = inactive;
 }
 
 function readExpiry(token: string): number {
@@ -41,8 +33,6 @@ function readExpiry(token: string): number {
 }
 
 async function getToken(forceRefresh = false): Promise<string | null> {
-  if (sessionKnownInactive) return null;
-
   if (!forceRefresh && cached && cached.expiresAt - Date.now() > 30_000) {
     return cached.token;
   }

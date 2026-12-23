@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { cacheLife } from "next/cache";
 import { redirect } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
@@ -10,12 +9,6 @@ const POINTS = [
   "Fixed per-person pricing, no negotiation",
   "Pay only after your event is delivered",
 ];
-
-async function getCurrentYear() {
-  "use cache";
-  cacheLife("max");
-  return new Date().getFullYear();
-}
 
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
   // Already signed in? Skip the login and register pages.
@@ -49,7 +42,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
               ))}
             </ul>
           </div>
-          <p className="text-sm text-white/60">© {await getCurrentYear()} Mealio</p>
+          <p className="text-sm text-white/60">© {new Date().getFullYear()} Mealio</p>
         </div>
       </aside>
 
