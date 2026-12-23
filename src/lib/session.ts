@@ -2,11 +2,14 @@ import { cache } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "./auth";
+import { ensureMongo } from "./mongodb";
 
 // cache() makes layout + page share one lookup per request
-export const getServerSession = cache(async () =>
-  auth.api.getSession({ headers: await headers() })
-);
+export const getServerSession = cache(async () => {
+  const requestHeaders = await headers();
+  await ensureMongo();
+  return auth.api.getSession({ headers: requestHeaders });
+});
 
 /** Page guard: sends logged-out visitors to /login and brings them back afterwards. */
 export async function requireUser(redirectTo = "/dashboard") {
