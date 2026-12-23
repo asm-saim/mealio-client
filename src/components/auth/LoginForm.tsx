@@ -14,6 +14,7 @@ import { authClient } from "@/lib/auth-client";
 import { friendlyAuthError } from "@/lib/auth-errors";
 import { loginSchema, type LoginValues } from "@/lib/validations/auth";
 import { getSafeRedirect } from "@/lib/utils";
+import { getPostLoginPath } from "@/constants/routes";
 import { Field } from "./Field";
 import { GoogleButton } from "./GoogleButton";
 import { PasswordInput } from "./PasswordInput";
@@ -59,7 +60,9 @@ export function LoginForm() {
     }
 
     toast.success("Welcome back!");
-    router.push(redirectTo);
+    const { data: session } = await authClient.getSession();
+    const role = (session?.user as { role?: string } | undefined)?.role;
+    router.push(session ? getPostLoginPath(redirectTo, role) : "/dashboard");
     router.refresh();
   };
 

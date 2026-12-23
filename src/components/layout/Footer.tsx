@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { cacheLife } from "next/cache";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 import {
@@ -8,6 +7,7 @@ import {
   XIcon,
   YouTubeIcon,
 } from "@/components/shared/SocialIcons";
+import { getCurrentYear } from "@/lib/year";
 import { NewsletterForm } from "./NewsletterForm";
 
 const QUICK_LINKS = [
@@ -33,12 +33,6 @@ const SOCIALS = [
 ];
 
 const linkClass = "text-white/75 transition-colors hover:text-coral";
-
-async function getCurrentYear() {
-  "use cache";
-  cacheLife("max");
-  return new Date().getFullYear();
-}
 
 export async function Footer() {
   return (

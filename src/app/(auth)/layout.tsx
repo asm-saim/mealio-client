@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 import { getServerSession } from "@/lib/session";
+import { getCurrentYear } from "@/lib/year";
 
 const POINTS = [
   "Compare verified catering packages in one place",
@@ -42,7 +43,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
               ))}
             </ul>
           </div>
-          <p className="text-sm text-white/60">© {new Date().getFullYear()} Mealio</p>
+          <p className="text-sm text-white/60">© {await getCurrentYear()} Mealio</p>
         </div>
       </aside>
 

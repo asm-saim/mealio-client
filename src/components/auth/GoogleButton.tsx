@@ -24,10 +24,12 @@ export function GoogleButton({ redirectTo, label }: { redirectTo: string; label:
   const onClick = async () => {
     setLoading(true);
     clearAuthToken();
+    // The role isn't known before Google sign-in, so let /dashboard pick the right one
+    const callbackURL = redirectTo.startsWith("/dashboard") ? "/dashboard" : redirectTo;
     const { error } = await authClient.signIn.social({
       provider: "google",
-      callbackURL: redirectTo,
-      newUserCallbackURL: redirectTo,
+      callbackURL,
+      newUserCallbackURL: callbackURL,
       errorCallbackURL: "/login",
     });
     // On success the browser navigates to Google, so only errors come back here
