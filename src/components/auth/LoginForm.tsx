@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
@@ -19,6 +19,7 @@ import { GoogleButton } from "./GoogleButton";
 import { PasswordInput } from "./PasswordInput";
 
 export function LoginForm() {
+  const router = useRouter();
   const params = useSearchParams();
   const redirectTo = getSafeRedirect(params.get("redirect"));
   const [serverError, setServerError] = useState<string | null>(null);
@@ -58,10 +59,8 @@ export function LoginForm() {
     }
 
     toast.success("Welcome back!");
-    // Full navigation guarantees the fresh session cookie is sent on the next
-    // server render instead of racing router.refresh() against the AuthLayout
-    // redirect and hydrating a stale prefetched RSC shell.
-    window.location.assign(new URL(redirectTo, window.location.origin).href);
+    router.push(redirectTo);
+    router.refresh();
   };
 
   return (
